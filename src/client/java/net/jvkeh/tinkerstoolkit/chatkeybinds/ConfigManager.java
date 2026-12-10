@@ -2,7 +2,7 @@ package net.jvkeh.tinkerstoolkit.chatkeybinds;
 
 import com.google.gson.*;
 import com.mojang.blaze3d.platform.InputConstants;
-import net.fabricmc.loader.api.FabricLoader;
+import net.jvkeh.tinkerstoolkit.TinkersToolkit;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 
@@ -16,8 +16,7 @@ import static net.jvkeh.tinkerstoolkit.chatkeybinds.ChatKeybindsModule.*;
 
 public class ConfigManager {
 
-    static Path configDir = FabricLoader.getInstance().getConfigDir().resolve("tinkers-toolkit");
-    static Path keybindsConfig = configDir.resolve("chat_keybinds.json");
+    static Path keybindsConfig = TinkersToolkit.configDir.resolve("chat_keybinds.json");
 
     static void loadConfig() {
         Minecraft mc = Minecraft.getInstance();
@@ -37,7 +36,7 @@ public class ConfigManager {
         chatKeybindMap = new TreeMap<>();
 
         try {
-            Files.createDirectories(configDir);
+            Files.createDirectories(TinkersToolkit.configDir);
             if (!Files.exists(keybindsConfig)) {
                 return;
             }
@@ -78,7 +77,7 @@ public class ConfigManager {
         Gson gson = new GsonBuilder().setPrettyPrinting().registerTypeAdapter(ChatKeybind.class, new KeybindSerializer()).create();
         String jsonString = gson.toJson(chatKeybindMap);
         try {
-            Files.createDirectories(configDir);
+            Files.createDirectories(TinkersToolkit.configDir);
             Files.writeString(keybindsConfig, jsonString);
         } catch (Exception e) {
             LOGGER.error("Failed to save config", e);

@@ -18,7 +18,7 @@ import java.util.TreeMap;
 
 public class ChatKeybindsModule {
 
-    public static final Logger LOGGER = LoggerFactory.getLogger("tinkers-toolkit/chat-keybindsbinds");
+    public static final Logger LOGGER = LoggerFactory.getLogger("tinkers-toolkit/chat-keybinds");
 
     static final KeyMapping.Category CHAT_KEYBBINDS_CATEGORY = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("tinkerstoolkit", "chatkeybinds"));
     static final KeyMapping.Category USERBINDS_CATEGORY = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("tinkerstoolkit", "userbinds"));

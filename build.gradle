@@ -29,7 +29,7 @@ processResources {
 }
 
 loom {
-    accessWidenerPath = file("src/client/resources/binds.accesswidener")
+    accessWidenerPath = file("src/main/resources/tinkerstoolkit.accesswidener")
 
     splitEnvironmentSourceSets()
     mods {

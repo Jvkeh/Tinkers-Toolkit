@@ -41,7 +41,7 @@
   "suggests": {
     "modmenu": ">=21.0.0"
   },
-  "accessWidener": "binds.accesswidener",
+  "accessWidener": "tinkerstoolkit.accesswidener",
   "custom": {
     "modmenu": {
       "links": {
