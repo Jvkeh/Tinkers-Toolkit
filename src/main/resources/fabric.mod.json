@@ -12,14 +12,21 @@
   ],
   "contact": {
     "sources": "https://github.com/Jvkeh/Tinkers-Toolkit",
-    "issues": "https://github.com/Jvkeh/Tinkers-Toolkit/issues"
+    "issues": "https://github.com/Jvkeh/Tinkers-Toolkit/issues",
+    "homepage": "https://modrinth.com/mod/tinkers-toolkit"
   },
   "license": "LGPL-3.0",
   "icon": "assets/tinkerstoolkit/toolbox.png",
-  "environment": "client",
+  "environment": "*",
   "entrypoints": {
     "main": [
       "net.jvkeh.tinkerstoolkit.TinkersToolkit"
+    ],
+    "client": [
+      "net.jvkeh.tinkerstoolkit.ClientModInit"
+    ],
+    "server": [
+      "net.jvkeh.tinkerstoolkit.DedicatedServerModInit"
     ],
     "modmenu": [
       "net.jvkeh.tinkerstoolkit.ModMenuAPIImpl"
@@ -30,6 +37,9 @@
     "minecraft": "~26.3",
     "java": ">=25",
     "fabric-api": "*"
+  },
+  "suggests": {
+    "modmenu": ">=21.0.0"
   },
   "accessWidener": "binds.accesswidener",
   "custom": {

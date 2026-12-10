@@ -24,6 +24,7 @@ public class ChatKeybindsModule {
     static final KeyMapping.Category USERBINDS_CATEGORY = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("tinkerstoolkit", "userbinds"));
     static final KeyMapping.Category PLAYER_CATEGORY = new KeyMapping.Category(Identifier.fromNamespaceAndPath("tinkerstoolkit", "player"));
     static final KeyMapping.Category STORYTELLER_CATEGORY = new KeyMapping.Category(Identifier.fromNamespaceAndPath("tinkerstoolkit", "storyteller"));
+    private static final boolean ENABLE_MENU_KEYBINDS = false;
     static SortedMap<KeybindCategory, ArrayList<ChatKeybind>> chatKeybindMap = new TreeMap<>();
     private static KeybindCategory keybindCategory = KeybindCategory.DEFAULT;
 
@@ -75,23 +76,28 @@ public class ChatKeybindsModule {
         keybindCategory = value;
     }
 
-    public void onInitialise() {
-        KeyMapping menuKeybind = new KeyMapping("tinkerstoolkit.keybinds.key.menu",
-                InputConstants.Type.KEYBOARD,
-                InputConstants.UNKNOWN.getValue(),
-                CHAT_KEYBBINDS_CATEGORY);
-        KeyMappingHelper.registerKeyMapping(menuKeybind);
-        KeyMapping addChatKeybind = new KeyMapping("tinkerstoolkit.keybinds.key.add_chat_keybind",
-                InputConstants.Type.KEYBOARD,
-                InputConstants.UNKNOWN.getValue(),
-                CHAT_KEYBBINDS_CATEGORY);
-        KeyMappingHelper.registerKeyMapping(addChatKeybind);
-
+    public static void onInitialize() {
+        KeyMapping menuKeybind = null;
+        KeyMapping addChatKeybind = null;
+        if (ENABLE_MENU_KEYBINDS) {
+            menuKeybind = new KeyMapping("tinkerstoolkit.keybinds.key.menu",
+                    InputConstants.Type.KEYBOARD,
+                    InputConstants.UNKNOWN.getValue(),
+                    CHAT_KEYBBINDS_CATEGORY);
+            KeyMappingHelper.registerKeyMapping(menuKeybind);
+            addChatKeybind = new KeyMapping("tinkerstoolkit.keybinds.key.add_chat_keybind",
+                    InputConstants.Type.KEYBOARD,
+                    InputConstants.UNKNOWN.getValue(),
+                    CHAT_KEYBBINDS_CATEGORY);
+            KeyMappingHelper.registerKeyMapping(addChatKeybind);
+        }
         ClientTickEvents.START_CLIENT_TICK.register(client -> {
-            if (menuKeybind.consumeClick()) {
+
+            if (menuKeybind != null && menuKeybind.consumeClick()) {
                 client.gui.setScreen(new BindMenuScreen(null));
             }
-            if (addChatKeybind.consumeClick()) {
+
+            if (addChatKeybind != null && addChatKeybind.consumeClick()) {
                 client.gui.setScreen(new AddChatKeybindScreen(null));
             }
 

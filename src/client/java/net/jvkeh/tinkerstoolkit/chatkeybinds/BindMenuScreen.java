@@ -1,7 +1,6 @@
 package net.jvkeh.tinkerstoolkit.chatkeybinds;
 
 import com.mojang.blaze3d.platform.InputConstants;
-import com.terraformersmc.modmenu.api.ModMenuApi;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -23,7 +22,7 @@ import java.util.Map;
 import static net.jvkeh.tinkerstoolkit.chatkeybinds.ChatKeybindsModule.chatKeybindMap;
 
 
-public class BindMenuScreen extends Screen implements ModMenuApi {
+public class BindMenuScreen extends Screen {
     public BindList.Entry bindKeySelected;
     HeaderAndFooterLayout layout;
     Screen parent;
