@@ -1,13 +1,15 @@
 package net.jvkeh.tinkerstoolkit;
 
 import net.fabricmc.api.DedicatedServerModInitializer;
-import net.jvkeh.tinkerstoolkit.motd.MotdModule;
+import net.jvkeh.tinkerstoolkit.motd.MOTDUpdater;
+import net.jvkeh.tinkerstoolkit.storytellertweaks.StorytellerFlight;
 
 
 public class DedicatedServerModInit implements DedicatedServerModInitializer {
 
     @Override
     public void onInitializeServer() {
-        MotdModule.onInitialize();
+        MOTDUpdater.onInitialize();
+        StorytellerFlight.onInitialize();
     }
 }

@@ -12,7 +12,7 @@ import net.minecraft.server.permissions.Permissions;
 import java.util.Optional;
 
 
-public class MotdModule {
+public class MOTDUpdater {
 
     private static int changeMotd(CommandSourceStack stack, boolean isDay) {
         CompoundTag motdData = stack.getServer().getCommandStorage().get(Identifier.fromNamespaceAndPath("ct", "motd"));
