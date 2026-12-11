@@ -8,6 +8,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import static net.jvkeh.tinkerstoolkit.storytellertweaks.StorytellerFlight.STORYTELLER_TAG;
+
 
 @Mixin(ServerPlayer.class)
 public abstract class StorytellerMixin {
@@ -25,8 +27,10 @@ public abstract class StorytellerMixin {
     private void onChangeGameMode(GameType gameMode, CallbackInfoReturnable<Boolean> cir) {
         if (cir.getReturnValue() && this.wasFlying) {
             ServerPlayer player = (ServerPlayer) (Object) this;
-            player.getAbilities().flying = true;
-            player.onUpdateAbilities();
+            if (player.entityTags().contains(STORYTELLER_TAG)) {
+                player.getAbilities().flying = true;
+                player.onUpdateAbilities();
+            }
         }
     }
 }

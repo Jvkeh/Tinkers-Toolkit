@@ -6,7 +6,7 @@ import net.minecraft.world.entity.player.Abilities;
 
 
 public class StorytellerFlight {
-    private static final String STORYTELLER_TAG = "storyteller";
+    public static final String STORYTELLER_TAG = "storyteller";
 
     public static void onInitialize() {
         ServerTickEvents.END_SERVER_TICK.register(server -> {

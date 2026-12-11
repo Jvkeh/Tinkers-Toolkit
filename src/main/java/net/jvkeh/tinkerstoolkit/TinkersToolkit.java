@@ -2,6 +2,7 @@ package net.jvkeh.tinkerstoolkit;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.loader.api.FabricLoader;
+import net.jvkeh.tinkerstoolkit.storytellertweaks.StorytellerFlight;
 
 import java.nio.file.Path;
 
@@ -12,5 +13,6 @@ public class TinkersToolkit implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        StorytellerFlight.onInitialize();
     }
 }
