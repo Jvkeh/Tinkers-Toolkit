@@ -1,6 +1,7 @@
 package net.jvkeh.tinkerstoolkit.motd;
 
 import com.mojang.brigadier.Command;
+import com.mojang.brigadier.context.CommandContext;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -8,46 +9,72 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.permissions.Permissions;
+import net.minecraft.world.scores.Objective;
+import net.minecraft.world.scores.ReadOnlyScoreInfo;
+import net.minecraft.world.scores.ScoreHolder;
+import net.minecraft.world.scores.Scoreboard;
 
 import java.util.Optional;
 
 
 public class MOTDUpdater {
 
-    private static int changeMotd(CommandSourceStack stack, boolean isDay) {
-        CompoundTag motdData = stack.getServer().getCommandStorage().get(Identifier.fromNamespaceAndPath("ct", "motd"));
+    private static int updateMOTD(CommandContext<CommandSourceStack> stack) {
+        CompoundTag motdData = stack.getSource().getServer().getCommandStorage().get(Identifier.fromNamespaceAndPath("ct", "motd"));
         Optional<Integer> currentDay = motdData.getInt("current_day");
         Optional<Integer> alivePlayers = motdData.getInt("alive_players");
         Optional<Integer> playerCount = motdData.getInt("player_count");
         Optional<String> version = motdData.getString("version");
 
         if (currentDay.isEmpty()) {
-            return returnError(stack, "ct:motd", "current_day");
+            return onFailStorage(stack.getSource(), "ct:motd", "current_day");
         } else if (alivePlayers.isEmpty()) {
-            return returnError(stack, "ct:motd", "alive_players");
+            return onFailStorage(stack.getSource(), "ct:motd", "alive_players");
         } else if (playerCount.isEmpty()) {
-            return returnError(stack, "ct:motd", "player_count");
+            return onFailStorage(stack.getSource(), "ct:motd", "player_count");
         } else if (version.isEmpty()) {
-            return returnError(stack, "ct:motd", "version");
+            return onFailStorage(stack.getSource(), "ct:motd", "version");
+        }
+
+        Scoreboard scoreboard = stack.getSource().getServer().getScoreboard();
+        Objective gameData = scoreboard.getObjective("game_data");
+        if (gameData == null) {
+            return onFailScoreboard(stack.getSource());
+        }
+
+        ReadOnlyScoreInfo playerScoreInfo = scoreboard.getPlayerScoreInfo(ScoreHolder.forNameOnly("phase"), gameData);
+        if (playerScoreInfo == null) {
+            return onFailScoreboard(stack.getSource());
         }
 
         String motd = Component.translatable(
-                "tinkerstoolkit.motd.motd",
+                "tinkerstoolkit.motd.update",
                 version.get(),
-                isDay ? "Day" : "Night",
+                playerScoreInfo.value() == 4 ? "Day" : "Night",
                 currentDay.get(),
                 alivePlayers.get(),
                 playerCount.get()).getString();
 
-        stack.getServer().setMotd(motd);
-        stack.sendSuccess(() -> Component.translatable("tinkerstoolkit.motd.success").append(": ").append(Component.literal(motd)), true);
+        return onSuccess(stack, motd);
+    }
+
+    private static int onSuccess(CommandContext<CommandSourceStack> stack, String motd) {
+        stack.getSource().getServer().setMotd(motd);
+        stack.getSource().sendSuccess(() -> Component.translatable("tinkerstoolkit.motd.success").append(":\n").append(Component.literal(motd)), true);
         return Command.SINGLE_SUCCESS;
     }
 
     /// For some reason sendFailure doesn't like translatable components, so we have to pass it to a literal instead
-    private static int returnError(CommandSourceStack stack, String namespace, String field) {
+    private static int onFailStorage(CommandSourceStack stack, String namespace, String field) {
         stack.sendFailure(Component.literal(
-                Component.translatable("tinkerstoolkit.motd.failure", namespace, field).getString())
+                Component.translatable("tinkerstoolkit.motd.failure.storage", namespace, field).getString())
+        );
+        return 0;
+    }
+
+    private static int onFailScoreboard(CommandSourceStack stack) {
+        stack.sendFailure(Component.literal(
+                Component.translatable("tinkerstoolkit.motd.failure.scoreboard").getString())
         );
         return 0;
     }
@@ -56,13 +83,22 @@ public class MOTDUpdater {
         CommandRegistrationCallback.EVENT.register((dispatcher, commandBuildContext, commandSelection) ->
                 dispatcher.register(Commands.literal("motd")
                         .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
-                        .then(Commands.literal("day")
-                                .executes(context -> changeMotd(context.getSource(), true))
-                        )
-                        .then(Commands.literal("night")
-                                .executes(context -> changeMotd(context.getSource(), false))
-                        )
+                        .then(Commands.literal("update")
+                                .executes(MOTDUpdater::updateMOTD))
+                        .then(Commands.literal("reset")
+                                .executes(MOTDUpdater::resetMOTD))
+
                 )
         );
+    }
+
+    private static int resetMOTD(CommandContext<CommandSourceStack> stack) {
+        CompoundTag motdData = stack.getSource().getServer().getCommandStorage().get(Identifier.fromNamespaceAndPath("ct", "motd"));
+        Optional<String> version = motdData.getString("version");
+        if (version.isEmpty()) {
+            return onFailStorage(stack.getSource(), "ct:motd", "version");
+        }
+        String motd = Component.translatable("tinkerstookkit.motd.reset", version.get()).getString();
+        return onSuccess(stack, motd);
     }
 }
