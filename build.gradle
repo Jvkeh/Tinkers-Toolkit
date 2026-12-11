@@ -5,7 +5,8 @@ plugins {
 
 repositories {
     maven { url = "https://maven.terraformersmc.com/" }
-    maven { url 'https://maven.fabricmc.net' }
+    maven { url = 'https://maven.fabricmc.net' }
+    mavenCentral()
 }
 
 dependencies {
@@ -17,6 +18,8 @@ dependencies {
 
     compileOnly("com.terraformersmc:modmenu:${project.modmenu_version}")
     localRuntime("com.terraformersmc:modmenu:${project.modmenu_version}")
+
+    // implementation("com.electronwill.night-config:toml:${project.night_config_version}")
 }
 
 processResources {

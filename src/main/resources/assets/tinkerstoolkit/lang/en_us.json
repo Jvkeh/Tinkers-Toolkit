@@ -1,3 +1,5 @@
 {
-  "tinkerstoolkit.motd.success": "Server MOTD set to"
+  "tinkerstoolkit.motd.success": "Server MOTD set to",
+  "tinkerstoolkit.motd.failure": "data storage %1$s %2$s did not contain any data.",
+  "tinkerstoolkit.motd.motd": "§cBlood on the Clocktower §8%1$s§r\n§r%2$s %3$d - %4$d/%5$d players alive§r"
 }
