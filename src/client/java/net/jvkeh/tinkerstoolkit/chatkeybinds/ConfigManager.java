@@ -75,7 +75,9 @@ public class ConfigManager {
     static void saveConfig() {
 
         Gson gson = new GsonBuilder().setPrettyPrinting().registerTypeAdapter(ChatKeybind.class, new KeybindSerializer()).create();
-        String jsonString = gson.toJson(chatKeybindMap);
+        Map<String, SortedMap<KeybindCategory, ArrayList<ChatKeybind>>> testMap = new HashMap<>();
+        testMap.put("Keybind Categories", chatKeybindMap);
+        String jsonString = gson.toJson(testMap);
         try {
             Files.createDirectories(TinkersToolkit.configDir);
             Files.writeString(keybindsConfig, jsonString);
