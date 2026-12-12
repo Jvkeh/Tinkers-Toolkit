@@ -1,6 +1,7 @@
 package net.jvkeh.tinkerstoolkit.motd;
 
 import com.mojang.brigadier.Command;
+import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.CommandSourceStack;
@@ -83,6 +84,8 @@ public class MOTDUpdater {
         CommandRegistrationCallback.EVENT.register((dispatcher, commandBuildContext, commandSelection) ->
                 dispatcher.register(Commands.literal("motd")
                         .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
+                        .then(Commands.argument("motd", StringArgumentType.greedyString())
+                                .executes(MOTDUpdater::setMOTD))
                         .then(Commands.literal("update")
                                 .executes(MOTDUpdater::updateMOTD))
                         .then(Commands.literal("reset")
@@ -90,6 +93,13 @@ public class MOTDUpdater {
 
                 )
         );
+    }
+
+    private static int setMOTD(CommandContext<CommandSourceStack> context) {
+        String motd = StringArgumentType.getString(context, "motd")
+                .replace("\\n", "\n")
+                .replace('&', '§');
+        return onSuccess(context, motd);
     }
 
     private static int resetMOTD(CommandContext<CommandSourceStack> stack) {

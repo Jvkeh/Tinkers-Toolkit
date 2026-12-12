@@ -51,7 +51,7 @@ public class Whisper {
                                             Component message = MessageArgument.getMessage(c, "message");
                                             ServerPlayer sourcePlayer = source.getPlayer();
                                             source.getServer().getCommands().performPrefixedCommand(source,
-                                                    "function ct:cmd/whisper {player:%1$s,target:%2$s,msg:%3$s}"
+                                                    "function ct:cmd/whisper {player:%1$s,target:%2$s,msg:\"%3$s\"}"
                                                             .formatted(Objects.requireNonNull(sourcePlayer).getPlainTextName(),
                                                                     player.getPlainTextName(),
                                                                     message.getString())
@@ -103,7 +103,7 @@ public class Whisper {
                 int currentPlayers = playerCount.value();
 
                 Integer validDown = playerID - 1 < 1 ? currentPlayers : playerID - 1;
-                Integer validUp = playerID + 1 < currentPlayers ? 1 : playerID + 1;
+                Integer validUp = playerID + 1 > currentPlayers ? 1 : playerID + 1;
                 //LOGGER.atInfo().log("Player ID: %d, downID: %d, upID: %d".formatted(playerID, validDown, validUp));
 
                 ServerPlayer downNeighbour = (sourceIndex - 1 < 0) ? playerList.getLast() : playerList.get(sourceIndex - 1);
