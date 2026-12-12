@@ -3,6 +3,7 @@
   "package": "net.jvkeh.tinkerstoolkit.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
+    "MsgCommandMixin",
     "StorytellerMixin"
   ]
 }

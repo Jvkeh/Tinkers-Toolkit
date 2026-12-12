@@ -1,4 +1,4 @@
-package net.jvkeh.tinkerstoolkit.storytellertweaks;
+package net.jvkeh.tinkerstoolkit.clocktowertweaks;
 
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.server.level.ServerPlayer;

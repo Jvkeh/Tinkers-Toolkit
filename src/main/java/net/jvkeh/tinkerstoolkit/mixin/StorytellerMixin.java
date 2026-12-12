@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-import static net.jvkeh.tinkerstoolkit.storytellertweaks.StorytellerFlight.STORYTELLER_TAG;
+import static net.jvkeh.tinkerstoolkit.clocktowertweaks.StorytellerFlight.STORYTELLER_TAG;
 
 
 @Mixin(ServerPlayer.class)
