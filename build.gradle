@@ -21,17 +21,17 @@ dependencies {
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
     compileOnly("com.terraformersmc:modmenu:${project.modmenu_version}")
-    localRuntime("com.terraformersmc:modmenu:${project.modmenu_version}")
-    //carpet
-    localRuntime("maven.modrinth:TQTTVgYE:yt9oDFOj")
-    //fm
-    localRuntime("maven.modrinth:Wq5SjeWM:qeRUHtnx")
-    //melody
-    localRuntime("maven.modrinth:CVT4pFB2:gjl2Yw81")
-    //koncrete
-    localRuntime("maven.modrinth:J81TRJWm:pQLA2B54")
 
-    // implementation("com.electronwill.night-config:toml:${project.night_config_version}")
+    //iris
+    compileOnly("maven.modrinth:YL57xq9U:fvZhQOqk")
+    //bettertab
+    compileOnly("maven.modrinth:OSMu7zRz:oOUd5fkv")
+    //sit-oth3r
+    compileOnly("maven.modrinth:EsYqsGV4:9zKJaj9v")
+    //svcvisualizer
+    compileOnly("maven.modrinth:QmTO1f9t:rsnu1a2U")
+    //voicechat
+    compileOnly("maven.modrinth:9eGKb6K1:x9jLR94Q")
 }
 
 processResources {
