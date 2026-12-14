@@ -18,13 +18,13 @@ public abstract class StorytellerMixin {
     private boolean wasFlying = false;
 
     @Inject(method = "setGameMode", at = @At("HEAD"))
-    private void updateWasFlying(GameType gameMode, CallbackInfoReturnable<Boolean> cir) {
+    private void updateWasFlying(GameType mode, CallbackInfoReturnable<Boolean> cir) {
         ServerPlayer player = (ServerPlayer) (Object) this;
         this.wasFlying = player.getAbilities().flying;
     }
 
     @Inject(method = "setGameMode", at = @At("RETURN"))
-    private void onChangeGameMode(GameType gameMode, CallbackInfoReturnable<Boolean> cir) {
+    private void onChangeGameMode(GameType mode, CallbackInfoReturnable<Boolean> cir) {
         if (cir.getReturnValue() && this.wasFlying) {
             ServerPlayer player = (ServerPlayer) (Object) this;
             if (player.entityTags().contains(STORYTELLER_TAG)) {

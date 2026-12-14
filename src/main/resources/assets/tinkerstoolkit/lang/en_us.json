@@ -3,5 +3,12 @@
   "tinkerstoolkit.motd.failure.storage": "data storage %1$s %2$s did not contain any data",
   "tinkerstoolkit.motd.failure.scoreboard": "the scoreboard 'phase game_data' does not exist",
   "tinkerstoolkit.motd.update": "§cBlood on the Clocktower §8%1$s§r\n§r%2$s %3$d - %4$d/%5$d players alive§r",
-  "tinkerstookkit.motd.reset": "§cBlood on the Clocktower §8%1$s§r\n§aIn between games!§r"
+  "tinkerstookkit.motd.reset": "§cBlood on the Clocktower §8%1$s§r\n§aIn between games!§r",
+  // clocktower stuff
+  "clocktower.command.msg": "%s §7→ %s§7: %s",
+  "clocktower.command.msg.you": "You",
+  "clocktower.command.msg.st_visible": "This message is visible to you, the recipient, and the Storyteller.",
+  "clocktower.prefix.generic": "§l!§r ",
+  "clocktower.error.whisper_not_neighbor": "During a game, you can only whisper to your neighbors or the Storyteller."
 }
+

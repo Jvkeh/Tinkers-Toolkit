@@ -15,15 +15,17 @@ import java.util.Map;
 import java.util.SortedMap;
 import java.util.TreeMap;
 
+import static net.jvkeh.tinkerstoolkit.TinkersToolkit.MOD_ID;
+
 
 public class ChatKeybindsModule {
 
     public static final Logger LOGGER = LoggerFactory.getLogger("tinkers-toolkit/chat-keybinds");
 
-    static final KeyMapping.Category CHAT_KEYBBINDS_CATEGORY = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("tinkerstoolkit", "chatkeybinds"));
-    static final KeyMapping.Category USERBINDS_CATEGORY = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("tinkerstoolkit", "userbinds"));
-    static final KeyMapping.Category PLAYER_CATEGORY = new KeyMapping.Category(Identifier.fromNamespaceAndPath("tinkerstoolkit", "player"));
-    static final KeyMapping.Category STORYTELLER_CATEGORY = new KeyMapping.Category(Identifier.fromNamespaceAndPath("tinkerstoolkit", "storyteller"));
+    static final KeyMapping.Category CHAT_KEYBBINDS_CATEGORY = KeyMapping.Category.register(Identifier.fromNamespaceAndPath(MOD_ID, "chatkeybinds"));
+    static final KeyMapping.Category USERBINDS_CATEGORY = KeyMapping.Category.register(Identifier.fromNamespaceAndPath(MOD_ID, "userbinds"));
+    static final KeyMapping.Category PLAYER_CATEGORY = new KeyMapping.Category(Identifier.fromNamespaceAndPath(MOD_ID, "player"));
+    static final KeyMapping.Category STORYTELLER_CATEGORY = new KeyMapping.Category(Identifier.fromNamespaceAndPath(MOD_ID, "storyteller"));
     private static final boolean ENABLE_MENU_KEYBINDS = false;
     static SortedMap<KeybindCategory, ArrayList<ChatKeybind>> chatKeybindMap = new TreeMap<>();
     private static KeybindCategory keybindCategory = KeybindCategory.DEFAULT;

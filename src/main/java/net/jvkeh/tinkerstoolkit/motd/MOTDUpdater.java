@@ -28,13 +28,13 @@ public class MOTDUpdater {
         Optional<String> version = motdData.getString("version");
 
         if (currentDay.isEmpty()) {
-            return onFailStorage(stack.getSource(), "ct:motd", "current_day");
+            return onFailStorage(stack.getSource(), "current_day");
         } else if (alivePlayers.isEmpty()) {
-            return onFailStorage(stack.getSource(), "ct:motd", "alive_players");
+            return onFailStorage(stack.getSource(), "alive_players");
         } else if (playerCount.isEmpty()) {
-            return onFailStorage(stack.getSource(), "ct:motd", "player_count");
+            return onFailStorage(stack.getSource(), "player_count");
         } else if (version.isEmpty()) {
-            return onFailStorage(stack.getSource(), "ct:motd", "version");
+            return onFailStorage(stack.getSource(), "version");
         }
 
         Scoreboard scoreboard = stack.getSource().getServer().getScoreboard();
@@ -66,9 +66,9 @@ public class MOTDUpdater {
     }
 
     /// For some reason sendFailure doesn't like translatable components, so we have to pass it to a literal instead
-    private static int onFailStorage(CommandSourceStack stack, String namespace, String field) {
+    private static int onFailStorage(CommandSourceStack stack, String field) {
         stack.sendFailure(Component.literal(
-                Component.translatable("tinkerstoolkit.motd.failure.storage", namespace, field).getString())
+                Component.translatable("tinkerstoolkit.motd.failure.storage", "ct:motd", field).getString())
         );
         return 0;
     }
@@ -81,7 +81,7 @@ public class MOTDUpdater {
     }
 
     public static void onInitialize() {
-        CommandRegistrationCallback.EVENT.register((dispatcher, commandBuildContext, commandSelection) ->
+        CommandRegistrationCallback.EVENT.register((dispatcher, _, _) ->
                 dispatcher.register(Commands.literal("motd")
                         .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
                         .then(Commands.argument("motd", StringArgumentType.greedyString())
@@ -106,7 +106,7 @@ public class MOTDUpdater {
         CompoundTag motdData = stack.getSource().getServer().getCommandStorage().get(Identifier.fromNamespaceAndPath("ct", "motd"));
         Optional<String> version = motdData.getString("version");
         if (version.isEmpty()) {
-            return onFailStorage(stack.getSource(), "ct:motd", "version");
+            return onFailStorage(stack.getSource(), "version");
         }
         String motd = Component.translatable("tinkerstookkit.motd.reset", version.get()).getString();
         return onSuccess(stack, motd);
