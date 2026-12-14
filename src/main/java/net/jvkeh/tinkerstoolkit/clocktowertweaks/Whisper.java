@@ -123,7 +123,9 @@ public class Whisper {
             throw new SimpleCommandExceptionType(Component.literal("Scoreboard Objective 'game_data' is missing")).create();
         }
         if (context.getSource().isPlayer()) {
-            if (Objects.requireNonNull(scoreboard.getPlayerScoreInfo(ScoreHolder.forNameOnly("phase"), gameData)).value() == 0) {
+
+            if (Objects.requireNonNull(context.getSource().getPlayer()).entityTags().contains("storyteller") ||
+                    Objects.requireNonNull(scoreboard.getPlayerScoreInfo(ScoreHolder.forNameOnly("phase"), gameData)).value() == 0) {
                 allowedTargets = context.getSource().getServer().getPlayerList().getPlayers();
             } else {
                 HashMap<Integer, ServerPlayer> unsortedMap = new HashMap<>();
@@ -167,6 +169,7 @@ public class Whisper {
                 }
             }
         }
+        allowedTargets.removeIf(player -> player == context.getSource().getPlayer());
         return allowedTargets;
     }
 
