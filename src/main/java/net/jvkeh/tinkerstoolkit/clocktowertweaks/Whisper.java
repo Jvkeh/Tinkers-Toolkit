@@ -57,6 +57,19 @@ public class Whisper {
                                                 );
                                                 return 0;
                                             }
+                                            if (!target.entityTags().contains("storyteller")) {
+                                                Scoreboard scoreboard = source.getServer().getScoreboard();
+                                                int phase = Objects.requireNonNull(scoreboard.getPlayerScoreInfo(
+                                                        ScoreHolder.forNameOnly("phase"),
+                                                        Objects.requireNonNull(scoreboard.getObjective("game_data")))).value();
+                                                if (phase == 2) {
+                                                    source.sendSystemMessage(
+                                                            Component.translatable("clocktower.prefix.generic").withColor(TextColor.YELLOW).append(
+                                                                    Component.translatable("clocktower.error.whisper_wrong_phase").withColor(TextColor.GRAY))
+                                                    );
+                                                    return 0;
+                                                }
+                                            }
                                             Component message = MessageArgument.getMessage(c, "message");
                                             ServerPlayer sourcePlayer = source.getPlayer();
                                             Objects.requireNonNull(sourcePlayer).sendSystemMessage(Component.translatable("clocktower.command.msg",
@@ -101,52 +114,57 @@ public class Whisper {
         List<ServerPlayer> allowedTargets = new ArrayList<>(List.of());
 
         Scoreboard scoreboard = context.getSource().getServer().getScoreboard();
-        Objective objective = scoreboard.getObjective("id");
-        if (objective == null) {
+        Objective id = scoreboard.getObjective("id");
+        if (id == null) {
             throw new SimpleCommandExceptionType(Component.literal("Scoreboard Objective 'id' is missing")).create();
-
-        } else if (context.getSource().isPlayer()) {
-            HashMap<Integer, ServerPlayer> unsortedMap = new HashMap<>();
-            HashMap<ServerPlayer, Integer> playerToIDMap = new HashMap<>();
-            context.getSource().getServer().getPlayerList().getPlayers()
-                    .forEach(serverPlayer ->
-                    {
-                        ReadOnlyScoreInfo playerIDInfo = scoreboard.getPlayerScoreInfo(serverPlayer, objective);
-                        if (playerIDInfo != null) {
-                            unsortedMap.put(playerIDInfo.value(), serverPlayer);
-                            playerToIDMap.put(serverPlayer, playerIDInfo.value());
-                        }
-                    });
-            SortedMap<Integer, ServerPlayer> IDtoPlayerMap = new TreeMap<>(unsortedMap);
-            List<ServerPlayer> playerList = IDtoPlayerMap.values().stream().toList();
-            int sourceIndex = playerList.indexOf(context.getSource().getPlayer());
-            Integer playerID = playerToIDMap.get(context.getSource().getPlayer());
-
-            Objective gameData = scoreboard.getObjective("game_data");
-            if (gameData == null) {
-                throw new SimpleCommandExceptionType(Component.literal("Scoreboard Objective 'game_data' is missing")).create();
-            }
-            ReadOnlyScoreInfo playerCount = scoreboard.getPlayerScoreInfo(ScoreHolder.forNameOnly("player_count"), gameData);
-            if (playerCount == null) {
-                throw new SimpleCommandExceptionType(Component.literal("Scoreboard data for 'player_count game_data' is missing")).create();
-            }
-            int currentPlayers = playerCount.value();
-
-            Integer validDown = playerID - 1 < 1 ? currentPlayers : playerID - 1;
-            Integer validUp = playerID + 1 > currentPlayers ? 1 : playerID + 1;
-
-            ServerPlayer downNeighbour = (sourceIndex - 1 < 0) ? playerList.getLast() : playerList.get(sourceIndex - 1);
-            ServerPlayer upNeighbour = (sourceIndex + 1 > IDtoPlayerMap.size() - 1) ? playerList.getFirst() : playerList.get(sourceIndex + 1);
-            if (playerToIDMap.get(downNeighbour).equals(validDown)) {
-                allowedTargets.add(downNeighbour);
-            }
-            if (playerToIDMap.get(upNeighbour).equals(validUp)) {
-                allowedTargets.add(upNeighbour);
-            }
         }
-        for (ServerPlayer player : context.getSource().getServer().getPlayerList().getPlayers()) {
-            if (player.entityTags().contains("storyteller")) {
-                allowedTargets.add(player);
+        Objective gameData = scoreboard.getObjective("game_data");
+        if (gameData == null) {
+            throw new SimpleCommandExceptionType(Component.literal("Scoreboard Objective 'game_data' is missing")).create();
+        }
+        if (context.getSource().isPlayer()) {
+            if (Objects.requireNonNull(scoreboard.getPlayerScoreInfo(ScoreHolder.forNameOnly("phase"), gameData)).value() == 0) {
+                allowedTargets = context.getSource().getServer().getPlayerList().getPlayers();
+            } else {
+                HashMap<Integer, ServerPlayer> unsortedMap = new HashMap<>();
+                HashMap<ServerPlayer, Integer> playerToIDMap = new HashMap<>();
+                context.getSource().getServer().getPlayerList().getPlayers()
+                        .forEach(serverPlayer ->
+                        {
+                            ReadOnlyScoreInfo playerIDInfo = scoreboard.getPlayerScoreInfo(serverPlayer, id);
+                            if (playerIDInfo != null) {
+                                unsortedMap.put(playerIDInfo.value(), serverPlayer);
+                                playerToIDMap.put(serverPlayer, playerIDInfo.value());
+                            }
+                        });
+                SortedMap<Integer, ServerPlayer> IDtoPlayerMap = new TreeMap<>(unsortedMap);
+                List<ServerPlayer> playerList = IDtoPlayerMap.values().stream().toList();
+                int sourceIndex = playerList.indexOf(context.getSource().getPlayer());
+                Integer playerID = playerToIDMap.get(context.getSource().getPlayer());
+
+                ReadOnlyScoreInfo playerCount = scoreboard.getPlayerScoreInfo(ScoreHolder.forNameOnly("player_count"), gameData);
+                if (playerCount == null) {
+                    throw new SimpleCommandExceptionType(Component.literal("Scoreboard data for 'player_count game_data' is missing")).create();
+                }
+                int currentPlayers = playerCount.value();
+
+                Integer validDown = playerID - 1 < 1 ? currentPlayers : playerID - 1;
+                Integer validUp = playerID + 1 > currentPlayers ? 1 : playerID + 1;
+
+                ServerPlayer downNeighbour = (sourceIndex - 1 < 0) ? playerList.getLast() : playerList.get(sourceIndex - 1);
+                ServerPlayer upNeighbour = (sourceIndex + 1 > IDtoPlayerMap.size() - 1) ? playerList.getFirst() : playerList.get(sourceIndex + 1);
+                if (playerToIDMap.get(downNeighbour).equals(validDown)) {
+                    allowedTargets.add(downNeighbour);
+                }
+                if (playerToIDMap.get(upNeighbour).equals(validUp)) {
+                    allowedTargets.add(upNeighbour);
+                }
+
+                for (ServerPlayer player : context.getSource().getServer().getPlayerList().getPlayers()) {
+                    if (player.entityTags().contains("storyteller")) {
+                        allowedTargets.add(player);
+                    }
+                }
             }
         }
         return allowedTargets;

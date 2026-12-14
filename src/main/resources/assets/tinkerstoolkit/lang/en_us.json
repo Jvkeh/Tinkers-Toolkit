@@ -9,6 +9,7 @@
   "clocktower.command.msg.you": "You",
   "clocktower.command.msg.st_visible": "This message is visible to you, the recipient, and the Storyteller.",
   "clocktower.prefix.generic": "§l!§r ",
-  "clocktower.error.whisper_not_neighbor": "During a game, you can only whisper to your neighbors or the Storyteller."
+  "clocktower.error.whisper_not_neighbor": "During a game, you can only whisper to your neighbors or the Storyteller.",
+  "clocktower.error.whisper_wrong_phase": "You cannot whisper during the private chats phase."
 }
 
